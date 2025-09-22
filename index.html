@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Acesso</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+  <main class="container">
+    <div class="topline"></div>
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" />
+        </div>
+        <div class="brand">
+            <h1>FIRE-GO</h1>
+            <small>Acionamento de viaturas CBMGO</small>
+        </div>
+      </div>
+      <div class="header-right">
+        <a href="./acessor.html" class="btn btn-restrito" title="Área restrita">Restrito</a>
+      </div>
+    </div>
+
+<div class="card">
+      <form id="form-login" class="form-grid" autocomplete="off">
+        <div>
+          <label for="rg">Identificador (RG)</label>
+          <input class="input" id="rg" name="rg" type="text" inputmode="numeric" placeholder="Ex.: 12.345" maxlength="6" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="senha">Senha</label>
+          <input class="input" id="senha" name="senha" type="password" inputmode="numeric" placeholder="Somente números" maxlength="8" autocomplete="current-password" required>
+        </div>
+
+        <div>
+          <label for="funcao">Função (sessão atual)</label>
+          <select id="funcao" name="funcao" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option value="despachante">Despachante</option>
+            <option value="integrante">Integrante de Guarnição</option>
+          </select>
+        </div>
+
+        
+
+<div class="actions" >
+  <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+  <a class="btn btn-secondary btn-block" href="./registro.html">Cadastrar Usuário</a>
+    <a class="btn btn-secondary btn-block" href="./mudanca.html">Redefinir Senha</a>
+</div>
+</form>
+
+
+    </div>
+
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"></script>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

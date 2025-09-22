@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Novo cadastro</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" /></div>
+        <div class="brand"><h1>FIRE-GO</h1><small>Acionamento de viaturas CBMGO</small></div>
+      </div>
+  </div>
+
+    <div class="card">
+      <h2>Novo Cadastro</h2>
+      <form id="form-registro" class="form-grid" autocomplete="off">
+        <div>
+          <label for="rg">Identificador (RG)</label>
+          <input class="input" id="rg" name="rg" type="text" inputmode="numeric" placeholder="Ex.: 12.345" maxlength="6" required>
+        </div>
+        <div>
+          <label for="senha">Senha (até 8 dígitos)</label>
+          <input class="input" id="senha" name="senha" type="password" inputmode="numeric" placeholder="Somente números" maxlength="8" autocomplete="new-password" required>
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" placeholder="seu.email@dominio" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="tipo">Tipo de usuário</label>
+          <select id="tipo" name="tipo" required disabled aria-disabled="true" title="Fixo: normal">
+            <option value="normal" selected>normal</option>
+            <option value="admin">admin</option>
+            <option value="master">master</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="nome-completo">Nome completo</label>
+          <input class="input" id="nome-completo" name="nome_completo" type="text" placeholder="Ex.: João da Silva" required>
+        </div>
+        <div>
+          <label for="posto-graduacao">Patente/Graduação</label>
+          <select id="posto-graduacao" name="posto_graduacao" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option>CEL</option>
+            <option>TC</option>
+            <option>MAJ</option>
+            <option>CAP</option>
+            <option>1º TEN</option>
+            <option>2º TEN</option>
+            <option>ASP OF</option>
+            <option>CAD</option>
+            <option>ST</option>
+            <option>1º SGT</option>
+            <option>2º SGT</option>
+            <option>3º SGT</option>
+            <option>CB</option>
+            <option>SD 1ª CL</option>
+            <option>SD 2º CL</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="nome-guerra">Nome de guerra</label>
+          <input class="input" id="nome-guerra" name="nome_guerra" type="text" placeholder="EX.: SILVA" required>
+        </div>
+        <div>
+          <label for="lotacao">Local de lotação</label>
+          <select id="lotacao" name="lotacao" required>
+            <option value="" disabled selected>Carregando...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="celular">Nº celular (com DDD)</label>
+          <input class="input" id="celular" name="celular" type="tel" inputmode="tel" placeholder="(DD) 9XXXX-XXXX" maxlength="16" required>
+        </div>
+        <div>
+          <label for="acesso">Acesso liberado?</label>
+          <div class="select-inline">
+            <select id="acesso" name="acesso">
+              <option value="true" selected>Sim</option>
+              <option value="false">Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row row-left">
+          <button type="submit" class="btn btn-primary">Cadastrar</button>
+          <button type="button" class="btn btn-secondary" id="btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"></script>
+  <script type="module" src="./register.js"></script>
+</body>
+</html>

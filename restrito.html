@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Restrito</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+  
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" /></div>
+        <div class="brand">
+          <h1>FIRE-GO</h1>
+          <small>Acionamento de viaturas CBMGO</small>
+        </div>
+      </div>
+    </div>
+    <div class="topbar">
+      <div class="badge-user" id="badge-user">--</div>
+      <a href="./index.html" id="btn-sair" class="link-restrito" title="Sair">Sair</a>
+    </div>
+
+    <div class="card">
+      <h2>Administração</h2>
+
+      <div class="grid-actions">
+        <a id="btn-regcrbm" class="btn-tile" href="./registrocrbm.html" data-role="master">Cadastrar CRBM</a>
+        <a id="btn-unidades" class="btn-tile" href="#" data-role="master">Cadastrar Unidade</a>
+        <a id="btn-viaturas" class="btn-tile" href="#" data-role="master">Cadastrar Viatura</a>
+        <a id="btn-usuarios" class="btn-tile" href="./registror.html" data-role="master">Cadastrar Usuário</a>
+        <a id="btn-usuarios-edit" class="btn-tile" href="#" data-role="master,admin">Editar Cadastro de Usuário</a>
+      </div>
+    </div>
+
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"></script>
+  <script type="module" src="./restrito.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,2 @@
+-- unidades: criação removida do db-init.sql por solicitação do cliente.
+-- Nenhuma ação é necessária.

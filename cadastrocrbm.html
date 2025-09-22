@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Restrito</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+  
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" /></div>
+        <div class="brand">
+          <h1>FIRE-GO</h1>
+          <small>Acionamento de viaturas CBMGO</small>
+        </div>
+      </div>
+    </div>
+    <div class="topbar">
+      <div class="badge-user" id="badge-user">--</div>
+      <a href="./index.html" id="btn-sair" class="link-restrito" title="Sair">Sair</a>
+    </div>
+
+
+  <div class="card">
+    <h2 class="card-title">Cadastrar CRBM</h2>
+      <form id="form-crbm" class="grid-form" autocomplete="off">
+        <div class="row">
+          <label for="crbm_prefixo">Prefixo (até 8 dígitos)</label>
+          <input id="crbm_prefixo" name="prefixo" class="input" type="text" maxlength="8" required placeholder="Ex.: 1º CRBM" />
+        </div>
+        <div class="row">
+          <label for="crbm_nome">Nome</label>
+          <input id="crbm_nome" name="nome" class="input" type="text" required placeholder="Ex.: 1º COMANDO REGIONAL ..." />
+        </div>
+        <div class="row">
+          <label for="crbm_localidade">Localidade</label>
+          <input id="crbm_localidade" name="localidade" class="input" type="text" required placeholder="Ex.: GOIÂNIA" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Cadastrar</button>
+          <a class="btn btn-secondary" href="./restrito.html">Cancelar</a>
+        </div>
+      </form>
+  </div>
+
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+
+  
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  
+  
+
+<script type="module" src="./cadastrocrbm.js"></script>
+</body>
+</html>

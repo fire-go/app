@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Mudança de senha</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" /></div>
+        <div class="brand"><h1>FIRE-GO</h1><small>Acionamento de viaturas CBMGO</small></div>
+      </div>
+  </div>
+
+    <div class="card">
+      <h2>Mudança de senha</h2>
+      <p class="helper">Informe seu e-mail cadastrado. Enviaremos um código de validação para você.</p>
+
+      <!-- Fase 1: Solicitação do código -->
+      <form id="form-solicitar" class="form-grid" autocomplete="off">
+        <div >
+          <label for="email">E-mail</label>
+          <input class="input" id="email" name="email" type="email" placeholder="seu.email@dominio" required>
+        </div>
+        <div class="row" >
+          <a class="btn" href="./index.html">Voltar</a>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+      </form>
+
+      <!-- Fase 2: Validação e nova senha -->
+      <form id="form-confirmar" class="hidden form-grid" autocomplete="off">
+        <div>
+          <label for="codigo">Código de validação (6 dígitos)</label>
+          <input class="input" id="codigo" name="codigo" type="text" inputmode="numeric" maxlength="6" placeholder="Ex.: 123456" required>
+          <p id="dev-code" class="hidden helper"></p>
+        </div>
+        <div></div>
+        <div>
+          <label for="senha1">Nova senha (até 8 dígitos)</label>
+          <input class="input" id="senha1" name="senha1" type="password" inputmode="numeric" maxlength="8" placeholder="Somente números" required>
+        </div>
+        <div>
+          <label for="senha2">Confirmar nova senha</label>
+          <input class="input" id="senha2" name="senha2" type="password" inputmode="numeric" maxlength="8" placeholder="Repita a senha" required>
+        </div>
+        <div class="row" >
+          <a class="btn" href="./index.html">Cancelar</a>
+          <button type="submit" class="btn btn-primary">Confirmar</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"></script>
+  <script type="module" src="./mudanca.js"></script>
+</body>
+</html>
