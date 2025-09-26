@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Editar Usuários</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+  
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" /></div>
+        <div class="brand">
+          <h1>FIRE-GO</h1>
+          <small>Acionamento de viaturas CBMGO</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="badge-user" id="badge-user">--</div>
+      <a href="./index.html" id="btn-sair" class="link-restrito" title="Sair">Sair</a>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Usuários</h2>
+      <form id="usr-search-form" class="grid-form" autocomplete="off">
+        <div class="row">
+          <label for="usr_q">Buscar</label>
+          <input id="usr_q" class="input" type="text" placeholder="RG, nome, e-mail ou lotação" />
+        </div>
+        <div class="row">
+          <label for="usr_tipo">Tipo</label>
+          <select id="usr_tipo" class="input">
+            <option value="">Todos</option>
+            <option value="master">Master</option>
+            <option value="admin">Admin</option>
+            <option value="normal">Normal</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="usr_acesso">Acesso</label>
+          <select id="usr_acesso" class="input">
+            <option value="">Todos</option>
+            <option value="true">Habilitado</option>
+            <option value="false">Desabilitado</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" id="usr_buscar" class="btn btn-secondary">Buscar</button>
+          <button type="button" id="usr_limpar" class="btn btn-danger">Limpar</button>
+        </div>
+      </form>
+    </div>
+
+
+
+
+
+    <div class="card"> 
+      <div class="table-wrap">
+        <table class="table" id="usr-table">
+          <thead>
+            <tr>
+              <th>RG</th>
+              <th>Posto/Grad.</th>
+              <th>Nome Guerra</th>
+              <th>Lotação</th>
+              <th>Tipo</th>
+              <th>Acesso</th>
+              <th style="width:120px">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="usr-tbody">
+            <tr><td colspan="7"><span class="muted">Use a busca acima para listar usuários.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    
+
+      <div class="card" id="usr-editor" style="display:none;">
+        <h2 class="card-title">Editar usuário</h2>
+        <form id="usr-form" class="grid-form" autocomplete="off">
+          <div class="row">
+            <label>RG</label>
+            <input id="f_rg" class="input" type="text" maxlength="6" disabled />
+          </div>
+          <div class="row">
+            <label>Tipo</label>
+            <select id="f_tipo" class="input" required>
+              <option value="normal">Normal</option>
+              <option value="admin">Admin</option>
+              <option value="master">Master</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Posto/Graduação</label>
+            <select id="f_posto" class="input" required>
+              <option value="CEL">CEL</option>
+              <option value="TC">TC</option>
+              <option value="MAJ">MAJ</option>
+              <option value="CAP">CAP</option>
+              <option value="1º TEN">1º TEN</option>
+              <option value="2º TEN">2º TEN</option>
+              <option value="ASP OF">ASP OF</option>
+              <option value="CAD">CAD</option>
+              <option value="ST">ST</option>
+              <option value="1º SGT">1º SGT</option>
+              <option value="2º SGT">2º SGT</option>
+              <option value="3º SGT">3º SGT</option>
+              <option value="CB">CB</option>
+              <option value="SD 1ª CL">SD 1ª CL</option>
+              <option value="SD 2º CL">SD 2º CL</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Nome completo</label>
+            <input id="f_nome_completo" class="input" type="text" required placeholder="Nome e Sobrenome" />
+          </div>
+          <div class="row">
+            <label>Nome de guerra</label>
+            <input id="f_nome_guerra" class="input" type="text" required placeholder="Ex.: CARVALHO" />
+          </div>
+          <div class="row">
+            <label>Lotação</label>
+            <select id="f_lotacao" class="input" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Celular</label>
+            <input id="f_celular" class="input" type="text" maxlength="15" placeholder="(DDD) 9XXXX-XXXX" />
+          </div>
+          <div class="row">
+            <label>E-mail</label>
+            <input id="f_email" class="input" type="email" placeholder="email@exemplo.com" />
+          </div>
+          <div class="row">
+            <label>Acesso</label>
+            <select id="f_acesso" class="input">
+              <option value="true">Habilitado</option>
+              <option value="false">Desabilitado</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="button" id="usr_excluir" class="btn btn-danger">Excluir</button>
+            <button type="button" id="usr_cancelar" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"></script>
+  
+<script type="module" src="./eusuario.js"></script>
+</body>
+</html>
