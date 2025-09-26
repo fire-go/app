@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
 
   // Placeholder actions
-  ['btn-unidades','btn-viaturas','btn-usuarios-edit'].forEach(id=>{
+  ['btn-unidades','btn-usuarios-edit'].forEach(id=>{
     const el = document.getElementById(id);
     if(!el) return;
     el.addEventListener('click', (ev)=>{
@@ -70,6 +70,32 @@ document.addEventListener('DOMContentLoaded', ()=>{
         localStorage.removeItem('firego_user');
       }catch(e){}
       window.location.href = './index.html';
+    });
+  }
+});
+
+
+// Navegar para unidades.html ao clicar em "Cadastrar Unidade"
+document.addEventListener('DOMContentLoaded', ()=>{
+  const btn = document.getElementById('btn-unidades');
+  if(btn){
+    btn.addEventListener('click', (ev)=>{
+      if(btn.classList.contains('disabled')){ ev.preventDefault(); return; }
+      ev.preventDefault();
+      window.location.href = './unidades.html';
+    });
+  }
+});
+
+
+// Navegar para eusuario.html ao clicar em "Editar Cadastro de Usuário"
+document.addEventListener('DOMContentLoaded', ()=>{
+  const btn = document.getElementById('btn-usuarios-edit');
+  if(btn){
+    btn.addEventListener('click', (ev)=>{
+      if(btn.classList.contains('disabled')){ ev.preventDefault(); return; }
+      ev.preventDefault();
+      window.location.href = './eusuario.html';
     });
   }
 });

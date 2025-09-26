@@ -256,7 +256,6 @@ a.btn { text-decoration: none; }
 .actions-inline-hint{ grid-column: 1 / -1; }
 .link-minor{ color:#9ca3af; text-decoration:none; font-size:.9rem; }
 .link-minor:hover{ color:#e5e7eb; text-decoration: underline; }
-}
 
 /* Overrides to keep 3 buttons on one row */
 
@@ -381,7 +380,6 @@ a.btn { text-decoration: none; }
 #form-restrito label{ display:inline-block; min-width: 72px; font-size:1rem; font-weight:600; margin-bottom:0; }
 #form-restrito .input{ width:100%; max-width:260px; }
 @media (max-width: 420px){ #form-restrito .row{ flex-wrap:wrap; } #form-restrito .input{ max-width:100%; } } /* full width on very small screens */
-}
 
 
 
@@ -404,7 +402,6 @@ a.btn { text-decoration: none; }
 
 
   #form-restrito .actions .btn{ width: 100%; }
-}
 
 
 
@@ -420,3 +417,16 @@ a.btn { text-decoration: none; }
 }
 
 .card-title{ font-size:1.125rem; font-weight:700; margin-bottom:10px; }
+
+
+/* Table styles for viaturas search results */
+.table-wrap{ width:100%; overflow-x:auto; }
+table.table{ width:100%; border-collapse: collapse; }
+table.table th, table.table td{ border-bottom:1px solid var(--border); padding:10px; text-align:left; vertical-align:middle; }
+table.table thead th{ background: rgba(0,0,0,.06); font-weight:700; }
+table.table tr:hover{ background: rgba(0,0,0,.03); }
+
+
+/* Minimal spacing between stacked cards */
+.card { margin: 0; }               /* no global margins to avoid double gaps */
+.card + .card { margin-top: 8px; } /* smallest consistent gap to avoid border overlap */

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIRE-GO • Unidades</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="color-scheme" content="dark">
+  
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo"><img src="./assets/cbmgo_logo.png" alt="CBMGO" class="logo-img" /></div>
+        <div class="brand">
+          <h1>FIRE-GO</h1>
+          <small>Acionamento de viaturas CBMGO</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="badge-user" id="badge-user">--</div>
+      <a href="./index.html" id="btn-sair" class="link-restrito" title="Sair">Sair</a>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Cadastrar nova unidade</h2>
+      <form id="form-uni-new" class="grid-form" autocomplete="off">
+        <div class="row">
+          <label for="uni_prefixo">Prefixo (até 13)</label>
+          <input id="uni_prefixo" class="input" type="text" maxlength="13" required placeholder="Ex.: 1º BBM BOPAR" />
+        </div>
+        <div class="row">
+          <label for="uni_nome">Nome (maiusc.)</label>
+          <input id="uni_nome" class="input" type="text" required placeholder="Ex.: 1º BATALHÃO BOMBEIRO MILITAR" />
+        </div>
+        <div class="row">
+          <label for="uni_tipo">Tipo</label>
+          <input id="uni_tipo" class="input" type="text" placeholder="Ex.: Batalhão" />
+        </div>
+        <div class="row">
+          <label for="uni_setor">Setor (maiusc.)</label>
+          <input id="uni_setor" class="input" type="text" placeholder="Ex.: SETOR CENTRAL" />
+        </div>
+        <div class="row">
+          <label for="uni_crbm">CRBM</label>
+          <select id="uni_crbm" class="input" required>
+            <option value="">Selecione...</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Cadastrar</button>
+          <a class="btn btn-secondary" href="./restrito.html">Cancelar</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Pesquisar unidades</h2>
+      <form id="unis-search-form" class="grid-form" autocomplete="off">
+        <div class="row">
+          <label for="unis_q">Buscar</label>
+          <input id="unis_q" class="input" type="text" placeholder="Prefixo ou nome" />
+        </div>
+        <div class="row">
+          <label for="unis_crbm_filter">CRBM</label>
+          <select id="unis_crbm_filter" class="input">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-secondary">Buscar</button>
+          <button type="button" id="unis_clear" class="btn btn-danger">Limpar</button>
+        </div>
+      </form>
+    </div>
+  
+    <div class="card">
+      <div class="table-wrap">
+        <table class="table" id="unis-table">
+          <thead>
+            <tr>
+              <th>Prefixo</th>
+              <th>Nome</th>
+              <th>Tipo</th>
+              <th>Setor</th>
+              <th>CRBM</th>
+              <th style="width:160px">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="unis-tbody">
+            <tr><td colspan="6"><span class="muted">Use a busca acima para listar as unidades.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+
+
+    <p class="footer">© Todos os direitos reservados — Cadete Mayko Araujo de CARVALHO, CFO Turma Guarani / CBMGO</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"></script>
+  
+<script type="module" src="./unidades.js"></script>
+</body>
+</html>
